@@ -73,7 +73,7 @@ const subscribeToBluetoothSupport = () => () => {};
 const hasBluetooth = () => "bluetooth" in navigator;
 const serverBluetoothSupport = () => false;
 
-export default function Home() {
+export default function Home({ offlineReady = false }: { offlineReady?: boolean }) {
   const [mode, setMode] = useState<"receipt" | "label">("receipt");
   const [text, setText] = useState(DEFAULT_TEXT);
   const [serviceUuid, setServiceUuid] = useState(DEFAULT_SERVICE);
@@ -335,7 +335,9 @@ export default function Home() {
         </section>
 
         <footer>
-          <p>Runs entirely in your browser. Receipt and label text stays on this device.</p>
+          <p>Runs entirely in your browser. Receipt and label text stays on this device.
+            <span aria-live="polite">{offlineReady ? " Available offline." : ""}</span>
+          </p>
           <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Bluetooth_API" target="_blank" rel="noreferrer">Web Bluetooth requirements</a>
         </footer>
       </div>
