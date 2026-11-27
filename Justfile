@@ -10,4 +10,5 @@ index:
 
 install-all:
     cd atuin-history-mover && bun install
+    cd pocket-receipt && bun install
     cd tools-indexer && bun install

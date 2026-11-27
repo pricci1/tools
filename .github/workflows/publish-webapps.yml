@@ -164,6 +164,10 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      - name: Setup Bun for Pocket Receipt
+        if: ${{ hashFiles('pocket-receipt/bun.lock') != '' }}
+        uses: oven-sh/setup-bun@v2
+
       - name: Build publish directory from webapp folders
         run: |
           set -euo pipefail
@@ -212,7 +216,12 @@ jobs:
             fi
 
             echo "Publishing ${dir}/"
-            cp -R "${dir}" "${out_dir}/${dir}"
+            if [ "${dir}" = "pocket-receipt" ]; then
+              (cd "${dir}" && bun install --frozen-lockfile && bun run --bun build)
+              cp -R "${dir}/dist" "${out_dir}/${dir}"
+            else
+              cp -R "${dir}" "${out_dir}/${dir}"
+            fi
             printf '<li><a href="./%s/">%s</a></li>\n' "${dir}" "${dir}" >> "${links_file}"
             published_count=$((published_count + 1))
           done
