@@ -411,17 +411,22 @@ select:focus-visible {
   background: radial-gradient(circle, var(--line) 1px, transparent 1px) 0 0 / 13px 13px, var(--surface);
 }
 
-.label-stage canvas {
-  max-width: 100%;
-  max-height: 268px;
-  width: auto;
-  height: auto;
+.label-paper {
+  position: relative;
+  background: var(--surface-strong);
   border-radius: 3px;
-  background: white;
   box-shadow: 0 6px 20px oklch(0.20 0.04 260 / 0.16);
 }
 
-.label-stage p, .label-help { color: var(--muted); font-size: 0.84rem; }
+.label-paper canvas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  outline: 1px solid var(--line);
+}
+
+.label-paper-caption, .label-help { color: var(--muted); font-size: 0.84rem; }
+.label-paper-caption { margin-top: 8px; text-align: center; }
 .label-help { margin-top: 16px; min-height: 2.5em; }
 .label-print-button { width: 100%; margin-top: 12px; }
 .label-preview .job-status { margin-top: 12px; }
@@ -440,5 +445,4 @@ select:focus-visible {
 @media (max-width: 720px) {
   .label-layout { grid-template-columns: 1fr; }
   .label-stage { min-height: 268px; padding: 16px; }
-  .label-stage canvas { max-height: 234px; }
 }

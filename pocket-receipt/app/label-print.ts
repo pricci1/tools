@@ -11,17 +11,17 @@ export type LabelOptions = {
   bold: boolean;
   align: CanvasTextAlign;
   orientation: "portrait" | "landscape";
-  shortSide: number;
-  longSide: number;
+  acrossRoll: number;
+  alongRoll: number;
 };
 
 const DOTS_PER_MM = 8;
 const MARGIN = 2 * DOTS_PER_MM;
 
-export function labelDimensions({ shortSide, longSide, orientation }: LabelOptions) {
+export function labelDimensions({ acrossRoll, alongRoll, orientation }: LabelOptions) {
   return orientation === "landscape"
-    ? { width: longSide, height: shortSide }
-    : { width: shortSide, height: longSide };
+    ? { width: alongRoll, height: acrossRoll }
+    : { width: acrossRoll, height: alongRoll };
 }
 
 function wrapLine(context: CanvasRenderingContext2D, line: string, width: number) {
